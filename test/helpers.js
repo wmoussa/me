@@ -19,7 +19,7 @@ export async function buildSite(extraPosts = {}, options = {}) {
   fs.cpSync(path.join(root, "src"), input, { recursive: true });
 
   const postsDir = path.join(input, "posts");
-  if (options.emptyPosts) {
+  if (options.emptyPosts && fs.existsSync(postsDir)) {
     for (const f of fs.readdirSync(postsDir)) {
       if (f.endsWith(".md")) fs.rmSync(path.join(postsDir, f));
     }
@@ -29,16 +29,18 @@ export async function buildSite(extraPosts = {}, options = {}) {
     fs.writeFileSync(path.join(postsDir, name), contents);
   }
 
+  // Build from inside the temp dir so Eleventy treats it as the project root
+  // (directory data files are not applied to inputs outside the cwd).
+  fs.copyFileSync(path.join(root, "package.json"), path.join(tmp, "package.json"));
+  fs.copyFileSync(path.join(root, "eleventy.config.js"), path.join(tmp, "eleventy.config.js"));
+  fs.symlinkSync(path.join(root, "node_modules"), path.join(tmp, "node_modules"), "dir");
+
   const bin = path.join(root, "node_modules", ".bin", "eleventy");
   await new Promise((resolve, reject) => {
     execFile(
       bin,
-      [
-        `--input=${input}`,
-        `--output=${output}`,
-        `--config=${path.join(root, "eleventy.config.js")}`,
-      ],
-      { cwd: root },
+      ["--input=src", "--output=out"],
+      { cwd: tmp },
       (err, _stdout, stderr) => (err ? reject(new Error(stderr || err.message)) : resolve()),
     );
   });

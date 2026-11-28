@@ -9,6 +9,16 @@ export default function (eleventyConfig) {
     new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" }).format(date),
   );
 
+  // Date -> "2026-03-01" for <time datetime>.
+  eleventyConfig.addFilter("htmlDateString", (date) => date.toISOString().slice(0, 10));
+
+  // Posts newest first; ties broken by slug so the order is deterministic.
+  eleventyConfig.addCollection("writing", (api) =>
+    api
+      .getFilteredByTag("posts")
+      .sort((a, b) => b.date - a.date || a.fileSlug.localeCompare(b.fileSlug)),
+  );
+
   return {
     dir: { input: "src", output: "_site" },
     markdownTemplateEngine: "njk",

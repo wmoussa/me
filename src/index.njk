@@ -1,4 +1,9 @@
 ---
+layout: base.njk
 permalink: /index.html
 ---
-<h1>{{ site.name }}</h1>
+<ul class="posts">
+{%- for item in collections.writing %}
+<li><a href="{{ item.url }}">{{ item.data.title }}</a><time datetime="{{ item.date | htmlDateString }}">{{ item.date | displayDate }}</time></li>
+{%- endfor %}
+</ul>
