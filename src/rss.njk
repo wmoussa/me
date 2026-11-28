@@ -18,6 +18,7 @@ eleventyExcludeFromCollections: true
     <id>{{ item.url | absoluteUrl(site.url) }}</id>
     <updated>{{ item.date | dateToRfc3339 }}</updated>
     <summary>{{ item.data.description or site.description }}</summary>
+    <content type="html">{{ item.templateContent | htmlToAbsoluteUrls(item.url | absoluteUrl(site.url)) }}</content>
   </entry>
 {%- endfor %}
 </feed>

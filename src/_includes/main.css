@@ -22,8 +22,12 @@ article time{display:block;margin-bottom:2rem}
 pre{overflow-x:auto;background:var(--code-bg);padding:1rem;border-radius:6px;font-size:.85rem;line-height:1.5}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
 img{max-width:100%;height:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+pre code{font-size:inherit}
+table{display:block;overflow-x:auto;overflow-wrap:normal;border-collapse:collapse}
+th,td{padding:.35rem .75rem;border-bottom:1px solid var(--line);text-align:left}
 .back{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.9rem;margin-top:3rem}
-.token.comment{color:#8a857b;font-style:italic}
+.token.comment{color:#6f6b64;font-style:italic}
 .token.keyword,.token.operator{color:#8a3b2b}
 .token.string{color:#4d6b2f}
 .token.number,.token.boolean{color:#8a5a00}

@@ -8,9 +8,9 @@ export default function (eleventyConfig) {
   // Build-time Prism highlighting: no JavaScript shipped to readers.
   eleventyConfig.addPlugin(syntaxHighlight);
 
-  // Files with `draft: true` produce no output and appear in no collection.
+  // Drafts are left out of production builds but shown under `npm start` so they can be previewed.
   eleventyConfig.addPreprocessor("drafts", "*", (data) => {
-    if (data.draft) return false;
+    if (data.draft && process.env.ELEVENTY_RUN_MODE === "build") return false;
   });
 
   // Date -> "Nov 2026" (UTC, so the day never shifts with the build machine's timezone).

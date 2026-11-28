@@ -4,6 +4,11 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+const tmpDirs = [];
+process.on("exit", () => {
+  for (const d of tmpDirs) fs.rmSync(d, { recursive: true, force: true });
+});
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 /**
@@ -14,6 +19,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
  */
 export async function buildSite(extraPosts = {}, options = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "site-"));
+  tmpDirs.push(tmp);
   const input = path.join(tmp, "src");
   const output = path.join(tmp, "out");
   fs.cpSync(path.join(root, "src"), input, { recursive: true });
