@@ -1,4 +1,9 @@
+import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
+
 export default function (eleventyConfig) {
+  // Build-time Prism highlighting: no JavaScript shipped to readers.
+  eleventyConfig.addPlugin(syntaxHighlight);
+
   // Files with `draft: true` produce no output and appear in no collection.
   eleventyConfig.addPreprocessor("drafts", "*", (data) => {
     if (data.draft) return false;

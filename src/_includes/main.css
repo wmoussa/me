@@ -21,3 +21,16 @@ article time{display:block;margin-bottom:2rem}
 pre{overflow-x:auto;background:var(--code-bg);padding:1rem;border-radius:6px;font-size:.85rem;line-height:1.5}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
 img{max-width:100%;height:auto}
+.back{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.9rem;margin-top:3rem}
+.token.comment{color:#8a857b;font-style:italic}
+.token.keyword,.token.operator{color:#8a3b2b}
+.token.string{color:#4d6b2f}
+.token.number,.token.boolean{color:#8a5a00}
+.token.function{color:#2a5a8a}
+@media (prefers-color-scheme: dark){
+.token.comment{color:#8a857b}
+.token.keyword,.token.operator{color:#e08a76}
+.token.string{color:#a6c47e}
+.token.number,.token.boolean{color:#e0b060}
+.token.function{color:#7fb0e0}
+}
