@@ -5,6 +5,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0 auto;max-width:65ch;padding:1.25rem 1.25rem 4rem;background:var(--bg);color:var(--fg);font:1.125rem/1.6 Georgia,"Iowan Old Style","Times New Roman",serif;overflow-wrap:anywhere}
 a{color:var(--link);text-decoration-color:var(--line);text-underline-offset:.2em}
 a:hover{text-decoration-color:currentColor}
+main a{text-decoration-color:var(--muted)}
 header,time,nav{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 header{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:baseline;justify-content:space-between;padding:1rem 0 2rem}
 .name{font-weight:600;text-decoration:none}

@@ -58,3 +58,19 @@ test("post page links back to the home page", async () => {
   const out = await buildSite({ "hello-there.md": fixture("Hello there") }, opts);
   assert.match(readOut(out, "hello-there/index.html"), /<a href="\/">All writing<\/a>/);
 });
+
+test("template syntax inside Markdown code is published as written", async () => {
+  const body = "Use `{{ name }}` in Jinja.\n\n```\ntoken: ${{ secrets.TOKEN }}\n{% if x %}yes{% endif %}\n{# note #}\n```\n";
+  const out = await buildSite({ "tmpl.md": `---\ntitle: Templates\ndate: 2026-03-01\n---\n${body}` }, opts);
+  const html = readOut(out, "tmpl/index.html");
+  assert.ok(html.includes("{{ name }}"), "inline {{ name }} was swallowed");
+  assert.ok(html.includes("${{ secrets.TOKEN }}"), "block {{ }} was swallowed");
+  assert.ok(html.includes("{% if x %}yes{% endif %}"), "{% %} was swallowed");
+  assert.ok(html.includes("{# note #}"), "{# #} was swallowed");
+});
+
+test("links in page text are visibly underlined, not faint", async () => {
+  const out = await buildSite({}, opts);
+  const css = readOut(out, "index.html");
+  assert.match(css, /main a\{[^}]*text-decoration-color:\s*var\(--muted\)/);
+});
