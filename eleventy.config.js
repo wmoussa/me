@@ -1,6 +1,10 @@
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
+import pluginRss from "@11ty/eleventy-plugin-rss";
 
 export default function (eleventyConfig) {
+  // Feed filters: absoluteUrl, dateToRfc3339, getNewestCollectionItemDate.
+  eleventyConfig.addPlugin(pluginRss);
+
   // Build-time Prism highlighting: no JavaScript shipped to readers.
   eleventyConfig.addPlugin(syntaxHighlight);
 

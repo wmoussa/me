@@ -1,0 +1,23 @@
+---
+permalink: /rss.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>{{ site.name }}</title>
+  <subtitle>{{ site.description }}</subtitle>
+  <link href="{{ site.url }}/rss.xml" rel="self"/>
+  <link href="{{ site.url }}/"/>
+  <updated>{{ collections.writing | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
+  <id>{{ site.url }}/</id>
+  <author><name>{{ site.name }}</name></author>
+{%- for item in collections.writing %}
+  <entry>
+    <title>{{ item.data.title }}</title>
+    <link href="{{ item.url | absoluteUrl(site.url) }}"/>
+    <id>{{ item.url | absoluteUrl(site.url) }}</id>
+    <updated>{{ item.date | dateToRfc3339 }}</updated>
+    <summary>{{ item.data.description or site.description }}</summary>
+  </entry>
+{%- endfor %}
+</feed>
