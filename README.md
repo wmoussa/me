@@ -27,7 +27,7 @@ Use a date only (`YYYY-MM-DD`), and remove `draft: true` to publish.
 
 ## Before publishing
 
-Edit `src/_data/site.js` (name, URL, optional GitHub link) and replace the placeholder About page and sample posts.
+Edit `src/_data/site.js` to set the name, URL and an optional GitHub link.
 
 ## Deploy
 

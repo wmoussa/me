@@ -5,10 +5,13 @@ import { buildSite, readOut } from "./helpers.js";
 const fixture = (title, date, extra = "") => `---\ntitle: ${JSON.stringify(title)}\ndate: ${date}\n${extra}---\nBody.\n`;
 const opts = { emptyPosts: true };
 
-test("about page exists with placeholder text and the site header", async () => {
+test("about page is the real About me text with no placeholder left", async () => {
   const out = await buildSite();
   const html = readOut(out, "about/index.html");
-  assert.match(html, /Placeholder/i);
+  assert.match(html, /<h1>About me<\/h1>/);
+  assert.match(html, /I'm Wissam Moussa/);
+  assert.ok(!/placeholder/i.test(html), "placeholder text is still on the About page");
+  assert.ok(!/[\u2013\u2014]/.test(html), "dash punctuation found");
   assert.match(html, /<header>/);
 });
 
