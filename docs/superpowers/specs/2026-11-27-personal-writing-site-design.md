@@ -1,7 +1,7 @@
 # Personal writing site (wmoussa.me): design
 
 ## Intent and why
-A personal site for Wisam's essays, some technical posts, and shorter pieces. Readers are anyone curious about Wisam's activities, ideas and personality, who want to follow their thinking. The site should get out of the way: text first, readable on a phone, and very fast to load. Reference: https://amasad.me/ (name, a row of links, a plain list of titles, single-column articles). The look need not match it.
+A personal site for Wissam's essays, some technical posts, and shorter pieces. Readers are anyone curious about Wissam's activities, ideas and personality, who want to follow their thinking. The site should get out of the way: text first, readable on a phone, and very fast to load. Reference: https://amasad.me/ (name, a row of links, a plain list of titles, single-column articles). The look need not match it.
 
 ## Goals
 - Near-instant load: plain static HTML, one small stylesheet inlined or tiny, no JavaScript, no web font downloads, no third-party requests.
@@ -26,7 +26,7 @@ A personal site for Wisam's essays, some technical posts, and shorter pieces. Re
 - **Pages:** home (list), article, About, RSS at `/rss.xml`, 404. Clean URLs such as `/why-i-stopped-planning/`.
 - **Content format:** `src/posts/*.md` with front matter `title`, `date`, optional `description` and `draft: true` (drafts are excluded from the build output).
 - **Hosting:** undecided. Output is a static `_site/` folder that works on Cloudflare Pages, Netlify or GitHub Pages.
-- **Placeholder content:** a few sample posts and an About page that Wisam replaces. I will not invent a biography; About gets clearly marked placeholder text.
+- **Placeholder content:** a few sample posts and an About page that Wissam replaces. I will not invent a biography; About gets clearly marked placeholder text.
 
 ## Approaches considered
 1. **Eleventy (chosen):** established, little code to own, handles dates, feeds and code highlighting. Cost: one tool and a few dependencies.

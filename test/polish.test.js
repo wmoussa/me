@@ -17,7 +17,7 @@ test("pages declare an empty favicon so browsers do not request /favicon.ico", a
 test("feed discovery link declares Atom with a title", async () => {
   assert.match(
     readOut(await buildSite({}, opts), "index.html"),
-    /<link rel="alternate" type="application\/atom\+xml" title="Wisam Moussa" href="\/rss\.xml">/,
+    /<link rel="alternate" type="application\/atom\+xml" title="Wissam Moussa" href="\/rss\.xml">/,
   );
 });
 

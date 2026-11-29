@@ -56,7 +56,7 @@ test("titles are escaped", async () => {
 
 test("empty site still builds", async () => {
   const out = await buildSite({}, { emptyPosts: true });
-  assert.match(readOut(out, "index.html"), /Wisam Moussa/);
+  assert.match(readOut(out, "index.html"), /Wissam Moussa/);
 });
 
 test("page is static and self-contained", async () => {

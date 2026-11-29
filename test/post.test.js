@@ -26,8 +26,8 @@ test("missing description falls back to the site description", async () => {
     { "plain.md": fixture("Plain"), "described.md": fixture("Described", "description: A custom summary.\n") },
     opts,
   );
-  assert.match(readOut(out, "plain/index.html"), /<meta name="description" content="Essays and notes by Wisam Moussa\.">/);
-  assert.match(readOut(out, "plain/index.html"), /<meta property="og:description" content="Essays and notes by Wisam Moussa\.">/);
+  assert.match(readOut(out, "plain/index.html"), /<meta name="description" content="Essays and notes by Wissam Moussa\.">/);
+  assert.match(readOut(out, "plain/index.html"), /<meta property="og:description" content="Essays and notes by Wissam Moussa\.">/);
   assert.match(readOut(out, "described/index.html"), /<meta name="description" content="A custom summary\.">/);
 });
 

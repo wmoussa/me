@@ -46,7 +46,7 @@ test("rss escapes titles", async () => {
 
 test("rss item without a description falls back to the site description", async () => {
   const out = await buildSite({ "plain.md": fixture("Plain", "2026-03-01") }, opts);
-  assert.match(readOut(out, "rss.xml"), /<summary[^>]*>Essays and notes by Wisam Moussa\.<\/summary>/);
+  assert.match(readOut(out, "rss.xml"), /<summary[^>]*>Essays and notes by Wissam Moussa\.<\/summary>/);
 });
 
 test("rss is well formed", async () => {

@@ -21,7 +21,7 @@
 - Code highlighting happens at build time (syntaxhighlight plugin), shipping no JS.
 - Placeholder content only for About and sample posts; do not invent a biography. Mark placeholders clearly.
 - No em dashes or en dashes used as punctuation in any text written (docs, copy, comments).
-- Site constants live in `src/_data/site.js`: `name: "Wisam Moussa"`, `url: "https://wmoussa.me"`, `description: "Essays and notes by Wisam Moussa."`, `github: "https://github.com/"` (placeholder, owner fills in the real profile URL).
+- Site constants live in `src/_data/site.js`: `name: "Wissam Moussa"`, `url: "https://wmoussa.me"`, `description: "Essays and notes by Wissam Moussa."`, `github: "https://github.com/"` (placeholder, owner fills in the real profile URL).
 
 ## Review Focus
 
@@ -93,7 +93,7 @@
 - [ ] **Step 1: Write the failing tests** in `test/post.test.js`:
   - `post renders at a clean URL`: fixture `hello-there.md` produces `hello-there/index.html` with an `<h1>` equal to its title and a `<time datetime="...">`.
   - `title and og tags are escaped`: fixture title `Fish & "Chips" <b>` is escaped in `<title>` and `og:title`.
-  - `missing description falls back to the site description`: fixture without `description` has `<meta name="description" content="Essays and notes by Wisam Moussa.">`; with a description it uses that.
+  - `missing description falls back to the site description`: fixture without `description` has `<meta name="description" content="Essays and notes by Wissam Moussa.">`; with a description it uses that.
   - `og:url is absolute`: contains `https://wmoussa.me/hello-there/`.
   - `code is highlighted at build time`: the sample post with a fenced `js` block renders `<pre class="language-js">` with token `<span class="token ...">` markup, and the page still has no `<script`.
   - `wide content cannot widen the page`: the inlined CSS contains `overflow-x: auto` for `pre` and `overflow-wrap: anywhere`.
