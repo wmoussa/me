@@ -110,3 +110,13 @@ test("home stays light, small and script-free with a wallpaper", async () => {
   assert.ok(!html.includes("prefers-color-scheme"));
   assert.ok(!html.includes("<svg"), "wallpaper must not be inlined");
 });
+
+test("shipped posts use their chosen moods", async () => {
+  const out = await buildSite();
+  const principles = readOut(out, "art/principles.svg");
+  const team = readOut(out, "art/natural-best.svg");
+  assert.ok(principles.includes("#a9cf9a") || /#(c4dc9f|8fc1a4|d6e5a8)/.test(principles), "principles is not growth");
+  assert.ok(WARM.every((c) => !principles.includes(c)), "principles has warm colours");
+  assert.ok(WARM.some((c) => team.includes(c)), "team note is not warmth");
+  assert.ok(!/#(a9cf9a|c4dc9f|8fc1a4|d6e5a8)/.test(team), "team note has growth colours");
+});

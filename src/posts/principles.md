@@ -2,6 +2,7 @@
 title: Principles
 date: 2026-11-28
 description: Some early principles, unfinished and in no particular order.
+mood: growth
 ---
 Principles are fundamental truths. They are the foundation for your attitude. These are some of mine, early and unfinished.
 

@@ -25,6 +25,12 @@ Your text in Markdown.
 
 Use a date only (`YYYY-MM-DD`), and remove `draft: true` to publish.
 
+## Moods
+
+Each piece gets a soft brush-stroke wallpaper. Pick its feel with `mood:` in the front matter:
+`calm` (long blue-green sweeps), `growth` (rising greens), `warmth` (round apricot and rose), `focus` (short indigo strokes).
+Leave it out and the wallpaper is a soft mix. A misspelled mood stops the build and lists the valid words.
+
 ## Before publishing
 
 Edit `src/_data/site.js` to set the name, URL and an optional GitHub link.
