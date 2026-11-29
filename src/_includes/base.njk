@@ -13,7 +13,7 @@
 <link rel="alternate" type="application/atom+xml" title="{{ site.name }}" href="/rss.xml">
 <style>{% include "main.css" %}</style>
 </head>
-<body>
+<body style="--art:url('{{ artUrl }}')">
 <header>
 <a class="name" href="/">{{ site.name }}</a>
 <nav><a href="/about/">About</a> <a href="/rss.xml">RSS</a> {% if site.github %}<a href="{{ site.github }}">GitHub</a>{% endif %}</nav>

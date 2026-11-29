@@ -72,3 +72,41 @@ test("empty site still builds and has a home wallpaper", async () => {
   const out = await buildSite({}, opts);
   assert.ok(fs.existsSync(path.join(out, "art", "home.svg")));
 });
+
+const artRef = (html) => html.match(/--art:url\('([^']+)'\)/)?.[1];
+
+test("home references its wallpaper", async () => {
+  const html = readOut(await buildSite({}, opts), "index.html");
+  assert.equal(artRef(html), "/art/home.svg");
+});
+
+test("a post references its own wallpaper", async () => {
+  const html = readOut(await buildSite({ "quiet.md": post("Quiet", "mood: calm\n") }, opts), "quiet/index.html");
+  assert.equal(artRef(html), "/art/quiet.svg");
+});
+
+test("non-ASCII slug reference matches a real file", async () => {
+  const out = await buildSite({ "café.md": post("Café") }, opts);
+  const ref = artRef(readOut(out, "café/index.html"));
+  assert.ok(ref, "no --art reference on the page");
+  assert.ok(fs.existsSync(path.join(out, decodeURIComponent(ref))), `${ref} does not exist`);
+});
+
+test("wallpaper is a fixed full-screen background layer", async () => {
+  const html = readOut(await buildSite({}, opts), "index.html");
+  assert.match(html, /body::before\{[^}]*position:\s*fixed/);
+  assert.match(html, /body::before\{[^}]*background:\s*var\(--art\)[^;}]*cover/);
+});
+
+test("card is slightly see-through", async () => {
+  const html = readOut(await buildSite({}, opts), "index.html");
+  assert.match(html, /--card:\s*rgba\(255,\s*255,\s*255,\s*\.9\)/);
+});
+
+test("home stays light, small and script-free with a wallpaper", async () => {
+  const html = readOut(await buildSite({}, opts), "index.html");
+  assert.ok(Buffer.byteLength(html) < 14000, `${Buffer.byteLength(html)} bytes`);
+  assert.ok(!html.includes("<script"));
+  assert.ok(!html.includes("prefers-color-scheme"));
+  assert.ok(!html.includes("<svg"), "wallpaper must not be inlined");
+});
