@@ -37,6 +37,7 @@ export async function buildSite(extraPosts = {}, options = {}) {
 
   // Build from inside the temp dir so Eleventy treats it as the project root
   // (directory data files are not applied to inputs outside the cwd).
+  fs.cpSync(path.join(root, "lib"), path.join(tmp, "lib"), { recursive: true });
   fs.copyFileSync(path.join(root, "package.json"), path.join(tmp, "package.json"));
   fs.copyFileSync(path.join(root, "eleventy.config.js"), path.join(tmp, "eleventy.config.js"));
   fs.symlinkSync(path.join(root, "node_modules"), path.join(tmp, "node_modules"), "dir");

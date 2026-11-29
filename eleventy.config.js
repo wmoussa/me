@@ -28,6 +28,9 @@ export default function (eleventyConfig) {
       .sort((a, b) => b.date - a.date || a.fileSlug.localeCompare(b.fileSlug)),
   );
 
+  // Every page that uses a layout gets a wallpaper (see src/art.11ty.js).
+  eleventyConfig.addCollection("artPages", (api) => api.getAll().filter((item) => item.data.layout));
+
   return {
     dir: { input: "src", output: "_site" },
     markdownTemplateEngine: false,
