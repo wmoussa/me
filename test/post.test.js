@@ -40,8 +40,9 @@ test("og:url is absolute and og:type distinguishes posts from the home page", as
 });
 
 test("code is highlighted at build time", async () => {
-  const out = await buildSite();
-  const html = readOut(out, "a-small-cache-that-saved-me/index.html");
+  const code = "```js\nconst cache = new Map();\nfunction memo(k) { return cache.get(k); }\n```\n";
+  const out = await buildSite({ "code.md": `---\ntitle: Code\ndate: 2026-03-01\n---\n${code}` }, opts);
+  const html = readOut(out, "code/index.html");
   assert.match(html, /<pre class="language-js"/);
   assert.match(html, /<span class="token /);
   assert.ok(!html.includes("<script"), "has a script tag");
