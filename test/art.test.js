@@ -120,3 +120,15 @@ test("shipped posts use their chosen moods", async () => {
   assert.ok(WARM.some((c) => team.includes(c)), "team note is not warmth");
   assert.ok(!/#(a9cf9a|c4dc9f|8fc1a4|d6e5a8)/.test(team), "team note has growth colours");
 });
+
+test("nav links use the full text colour so they stay readable over strokes", async () => {
+  const html = readOut(await buildSite({}, opts), "index.html");
+  assert.match(html, /nav a\{[^}]*color:\s*var\(--fg\)/);
+  assert.ok(!/nav a\{[^}]*color:\s*var\(--muted\)/.test(html), "nav links still use the muted colour");
+});
+
+test("one constant controls the wallpaper strength", async () => {
+  const html = readOut(await buildSite({}, opts), "index.html");
+  assert.match(html, /:root\{[^}]*--art-strength:\s*1[;}]/);
+  assert.match(html, /body::before\{[^}]*opacity:\s*var\(--art-strength\)/);
+});
