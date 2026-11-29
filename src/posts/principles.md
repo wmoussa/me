@@ -1,6 +1,6 @@
 ---
 title: Principles
-date: 2026-11-28
+date: 2022-01-02
 description: Some early principles, unfinished and in no particular order.
 mood: growth
 ---

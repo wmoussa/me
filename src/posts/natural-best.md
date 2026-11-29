@@ -1,6 +1,6 @@
 ---
 title: "How do I create an environment where my team can work at their natural best?"
-date: 2026-11-28
+date: 2020-08-30
 description: A short note on leading people.
 mood: warmth
 ---
