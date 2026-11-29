@@ -68,6 +68,7 @@ test("page is static and self-contained", async () => {
   assert.ok(!/src="https?:/.test(html), "loads a remote src");
   assert.ok(html.includes('<meta name="viewport"'));
   assert.ok(html.includes("<style>"));
-  assert.ok(html.includes("prefers-color-scheme: dark"));
+  assert.ok(!html.includes("prefers-color-scheme"), "site should be light only");
+  assert.match(html, /color-scheme:\s*light(?![ a-z])/);
   assert.ok(Buffer.byteLength(html) < 14000, `home is ${Buffer.byteLength(html)} bytes`);
 });

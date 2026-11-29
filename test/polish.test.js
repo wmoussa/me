@@ -49,3 +49,12 @@ test("css keeps code readable and tables from breaking mid-word", async () => {
   assert.match(html, /table\{[^}]*overflow-wrap:\s*normal/);
   assert.match(html, /\.token\.comment\{color:#6f6b64/);
 });
+
+test("look: system sans on a light grey page with the content on a white card", async () => {
+  const html = readOut(await buildSite({}, opts), "index.html");
+  assert.match(html, /body\{[^}]*background:\s*var\(--bg\)/);
+  assert.match(html, /--bg:\s*#f4f4f2/);
+  assert.match(html, /main\{[^}]*background:\s*var\(--card\)/);
+  assert.match(html, /font:[^;}]*(ui-rounded|-apple-system)[^;}]*sans-serif/);
+  assert.ok(!/Georgia/.test(html), "old serif font is still referenced");
+});
